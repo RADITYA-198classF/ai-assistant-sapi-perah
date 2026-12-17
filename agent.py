@@ -1,4 +1,5 @@
 import json
+import threading
 from pathlib import Path
 
 import joblib
@@ -102,7 +103,25 @@ def get_embedder():
     return embedder
 
 
+rag_lock = threading.Lock()
+
+
 def get_rag_store():
+    # dikunci supaya ChromaDB tidak dibuka bersamaan oleh beberapa pengunjung
+    with rag_lock:
+        store, pesan = _buka_rag_store()
+        if store is None and pesan.startswith("Gagal"):
+            try:
+                # buang koneksi yang setengah jadi, lalu coba sekali lagi
+                from chromadb.api.client import SharedSystemClient
+                SharedSystemClient.clear_system_cache()
+                store, pesan = _buka_rag_store()
+            except Exception:
+                pass
+        return store, pesan
+
+
+def _buka_rag_store():
     # return (collection, pesan). collection = None kalau database belum ada / rusak
     global rag_store
 
