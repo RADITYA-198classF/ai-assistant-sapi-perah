@@ -1,0 +1,13 @@
+streamlit>=1.45
+python-dotenv
+pandas
+numpy<2.3
+joblib
+# versi harus sama dengan saat model dilatih (pickle tidak kompatibel antar versi)
+scikit-learn==1.6.1
+chromadb
+sentence-transformers
+langchain
+langchain-core
+langchain-google-genai
+langgraph
