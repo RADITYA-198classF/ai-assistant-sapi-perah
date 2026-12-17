@@ -17,7 +17,7 @@ CHROMA_DIR = BASE_DIR / "rag" / "cattle_chroma_db"
 COLLECTION_NAME = "cattle_research"
 
 EMBEDDING_MODEL = "paraphrase-multilingual-MiniLM-L12-v2"
-DEFAULT_LLM = "gemini-4-hydrogen"
+DEFAULT_LLM = "gemini-3.6-flash"
 
 # ----- pengaturan pencarian -----
 CANDIDATES = 30          # jumlah kandidat dari ChromaDB
